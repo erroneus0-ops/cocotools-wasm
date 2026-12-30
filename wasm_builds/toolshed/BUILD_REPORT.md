@@ -1,8 +1,8 @@
 # toolshed WASM Build Report
 
-**Built:** 2026-12-30 00:29 UTC
+**Built:** 2026-12-30 00:36 UTC
 **Toolshed:** emcc_workflow/toolshed-2.7.0
-**WASM size:** 132018 bytes
+**WASM size:** 132964 bytes
 
 ## Smoke Test Output
 ```
@@ -30,6 +30,9 @@ Skipping /test.cas, not WAV file.
     Directory of: /test.cas
       HELLO    2 ($02) B ($00)
    CECB PASS -- bulkerase + copy (ts_cecb_run) + dir all working
+8. cecb copy contents...
+   rc: 0 OK
+   CECB CONTENTS PASS -- all 200 bytes present
 
 PASS -- toolshed WASM DECB and CECB paths both working
 ```
