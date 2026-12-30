@@ -44,8 +44,12 @@ jobs:
           git config user.email "actions@github.com"
           git add wasm_builds/tocgen/
           git diff --staged --quiet || git commit -m "build: tocgen WASM [ci skip]"
-          git pull --rebase origin main
-          git push
+          # Several builds can finish at once; retry if another one pushed first
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((i * 2 + RANDOM % 4))
+          done
+          exit 1
       - name: Fail the job if the build actually failed
         if: steps.build_step.outcome != 'success'
         run: exit 1

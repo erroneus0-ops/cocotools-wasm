@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'lwtools version (e.g. 4.24 or 4.25)'
+        description: 'Label for the commit message (blank = use the detected source version)'
         required: false
-        default: '4.24'
+        default: ''
   push:
     paths:
       - 'emcc_workflow/lwtools-*/**'
@@ -83,13 +83,20 @@ jobs:
 
       - name: Commit WASM output
         if: always()
+        env:
+          LABEL: ${{ github.event.inputs.version }}
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git add wasm_builds/lwasm/lwasm.js wasm_builds/lwasm/lwasm.wasm wasm_builds/lwasm/BUILD_REPORT.md wasm_builds/lwasm/VERSION
-          git diff --staged --quiet || git commit -m "build: lwasm ${{ github.event.inputs.version || '4.24' }} WASM [ci skip]"
-          git pull --rebase origin main
-          git push
+          LABEL="${LABEL:-$(ls -d emcc_workflow/lwtools-* | sort -V | tail -1 | xargs basename | sed 's/^lwtools-//')}"
+          git diff --staged --quiet || git commit -m "build: lwasm $LABEL WASM [ci skip]"
+          # Several builds can finish at once; retry if another one pushed first
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((i * 2 + RANDOM % 4))
+          done
+          exit 1
 
       - name: Fail the job if the build actually failed
         if: steps.build_step.outcome != 'success'

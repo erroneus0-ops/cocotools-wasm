@@ -93,6 +93,22 @@ ToolshedModule().then(m => {
         process.exit(1);
     }
 
+    // 8. CECB: the file's contents must arrive, not just its name. Copies from
+    // native files once returned 0 while writing an empty file.
+    console.log('8. cecb copy contents...');
+    const payload = Buffer.from(Array.from({length: 200}, (_, i) => (i * 7 + 3) & 0xFF));
+    m.FS.writeFile('/data.bin', payload);
+    rc = cecbBulkerase('/data.cas');
+    if (rc === 0) rc = cecbRun('copy -2 -b -d0x3F00 -e0x3F00 /data.bin /data.cas,DATA');
+    console.log('   rc:', rc, rc === 0 ? 'OK' : 'FAIL');
+    if (rc !== 0) process.exit(1);
+    if (Buffer.from(m.FS.readFile('/data.cas')).includes(payload)) {
+        console.log('   CECB CONTENTS PASS -- all', payload.length, 'bytes present');
+    } else {
+        console.error('\nFAIL -- file contents missing from cassette image');
+        process.exit(1);
+    }
+
     console.log('\nPASS -- toolshed WASM DECB and CECB paths both working');
     process.exit(0);
 });

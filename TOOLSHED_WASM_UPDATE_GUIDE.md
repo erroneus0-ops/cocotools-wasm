@@ -37,10 +37,13 @@ libc functions/patterns Emscripten's compiled environment doesn't
 support cleanly. Really only **one genuine root cause** has come up so
 far, showing up in two files:
 
-- `libnativegs.c` and `libnativess.c` both access `path->fd->_fileno`
-  (`libnativess.c` via `ftruncate` combined with it) -- a glibc-internal
-  struct field, not something Emscripten's (musl-based) libc has in the
-  same layout at all. Both files are currently excluded from the build.
+- `libnativegs.c` and `libnativess.c` both access `path->fd->_fileno`,
+  a glibc-internal struct field that Emscripten's (musl-based) libc
+  doesn't have. **Fixed 2026-12-29, no longer excluded:**
+  `emcc_workflow/patch_libnative.sh` swaps it for `fileno(path->fd)` in
+  a temporary copy at build time, for both toolshed and tocgen. They were
+  previously stubbed out as "never called in practice", which was wrong:
+  copies from native files silently wrote no data.
 
 (A second issue -- `libdecbsrec.c` using `digittoint()`, a BSD
 extension -- came up too, but is **fixed, not excluded**: as of
@@ -65,12 +68,10 @@ unmodified.
 It's *not* possible the same way when the issue is a struct field
 access tied to a specific libc's internal layout (like `_fileno`) --
 you can't "provide a replacement" for a struct field the way you can
-for a function. The real fix there is a small source patch to the
-calling file itself: replace `fd->_fileno` with the portable, standard
-`fileno(fd)` function call, which Emscripten's libc does support
-correctly. Worth doing if the functionality is ever actually needed;
-not done here since native_gs/ss functions are never called in
-practice in this WASM build (all paths are virtual filesystem paths).
+for a function. The real fix there is a small source patch
+to the calling file: replace `fd->_fileno` with the standard
+`fileno(fd)`, which Emscripten's libc does support. That is what
+`patch_libnative.sh` does.
 
 **If a new toolshed release adds new files to these same libraries
 (libdecb, libnative), or the excluded files themselves change
@@ -86,6 +87,15 @@ A reasonable first diagnostic step, matching how the exclusions were
 originally found: `grep -rl "_fileno\|ftruncate\|digittoint" toolshed-NEW/lib*/`
 against the new release before attempting a build, to catch likely
 trouble spots early rather than debugging a link failure blind.
+
+## A new release can also add whole libraries (2.6.1 -> 2.7.0)
+
+2.7.0 added `libdiskimage` and `libdragondos`, which `libdecb`, `librbf`
+and `libcoco` now call. `build.sh` lists each library directory
+explicitly, so the build failed at link time with undefined `_diskimage_*`
+symbols until both were added to `wasm_builds/toolshed/build.sh` and
+`wasm_builds/tocgen/build.sh`. For the next release, compare the
+`LIBDEPS` line in `build/unix/decb/Makefile` against those two scripts.
 
 ## The monolithic build itself
 

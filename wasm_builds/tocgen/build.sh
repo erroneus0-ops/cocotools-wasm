@@ -16,6 +16,9 @@ LIBDECB_SRCS=$(find "$TOOLSHED/libdecb" -name "*.c" ! -name "libdecbsrec.c" | tr
 LIBRBF_SRCS=$(find "$TOOLSHED/librbf" -name "*.c" | tr '\n' ' ')
 LIBCECB_SRCS=$(find "$TOOLSHED/libcecb" -name "*.c" | tr '\n' ' ')
 LIBCOCO_SRCS=$(find "$TOOLSHED/libcoco" -name "*.c" | tr '\n' ' ')
+# New in toolshed 2.7.0: libdecb, librbf and libcoco all depend on these two
+LIBDISKIMAGE_SRCS=$(find "$TOOLSHED/libdiskimage" -name "*.c" | tr '\n' ' ')
+LIBDRAGONDOS_SRCS=$(find "$TOOLSHED/libdragondos" -name "*.c" | tr '\n' ' ')
 LIBMISC_SRCS=$(find "$TOOLSHED/libmisc" -name "*.c" ! -name "os9diskfuncs.c" | tr '\n' ' ')
 LIBSYS_SRCS=$(find "$TOOLSHED/libsys" -name "*.c" | tr '\n' ' ')
 LIBTOOLSHED_SRCS=$(find "$TOOLSHED/libtoolshed" -name "*.c" | tr '\n' ' ')
@@ -30,14 +33,23 @@ LIBNATIVE_SRCS="
     $TOOLSHED/libnative/libnativemakdir.c
 "
 
+# libnativegs.c / libnativess.c, made portable (see patch_libnative.sh)
+NATIVE_PATCHED=$(mktemp -d)
+bash ../../emcc_workflow/patch_libnative.sh "$TOOLSHED" "$NATIVE_PATCHED"
+
+# STACK_SIZE: tocgen_main.c keeps a ~264 KB array on the stack; Emscripten's
+# 64 KB default crashes it with "memory access out of bounds" on any input.
 emcc \
     tocgen_wrapper.c \
-    ../toolshed/native_stubs.c \
+    "$NATIVE_PATCHED/libnativegs.c" \
+    "$NATIVE_PATCHED/libnativess.c" \
     "$TOOLSHED/tocgen/tocgen_main.c" \
     $LIBDECB_SRCS \
     $LIBRBF_SRCS \
     $LIBCECB_SRCS \
     $LIBCOCO_SRCS \
+    $LIBDISKIMAGE_SRCS \
+    $LIBDRAGONDOS_SRCS \
     $LIBNATIVE_SRCS \
     $LIBMISC_SRCS \
     $LIBSYS_SRCS \
@@ -51,6 +63,7 @@ emcc \
     -s MODULARIZE=1 \
     -s EXPORT_NAME='TocgenModule' \
     -s ALLOW_MEMORY_GROWTH=1 \
+    -s STACK_SIZE=1MB \
     -s FORCE_FILESYSTEM=1 \
     -s EXIT_RUNTIME=0 \
     -s INVOKE_RUN=0 \
