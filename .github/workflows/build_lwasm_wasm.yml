@@ -91,8 +91,12 @@ jobs:
           git add wasm_builds/lwasm/lwasm.js wasm_builds/lwasm/lwasm.wasm wasm_builds/lwasm/BUILD_REPORT.md wasm_builds/lwasm/VERSION
           LABEL="${LABEL:-$(ls -d emcc_workflow/lwtools-* | sort -V | tail -1 | xargs basename | sed 's/^lwtools-//')}"
           git diff --staged --quiet || git commit -m "build: lwasm $LABEL WASM [ci skip]"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push
+          # Several builds can finish at once; retry if another one pushed first
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((i * 2 + RANDOM % 4))
+          done
+          exit 1
 
       - name: Fail the job if the build actually failed
         if: steps.build_step.outcome != 'success'
