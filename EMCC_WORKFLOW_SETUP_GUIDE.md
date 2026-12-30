@@ -297,7 +297,7 @@ order of how often they come up:**
    functionality genuinely isn't needed for what you're exposing to
    WASM, excluding the file and stubbing its higher-level entry points
    to an error (see the remaining stubs in
-   project-specific stub file, e.g. `wasm_builds/toolshed/native_stubs.c`) is the reasonable fallback when a
+   project-specific stub file, e.g. `wasm_builds/makewav/makewav_stubs.c`) is the reasonable fallback when a
    real patch isn't worth the effort. A reasonable first diagnostic pass before
    even attempting a build: `grep -rl "_fileno\|ftruncate\|digittoint" yourproject-source/`
    to catch likely trouble spots early.
