@@ -1,3 +1,3 @@
 # tocgen WASM Build Report
-**Built:** 2026-12-30 00:29 UTC
-**Size:** 75423 bytes
+**Built:** 2026-12-30 00:30 UTC
+**Size:** 75426 bytes
