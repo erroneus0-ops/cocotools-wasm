@@ -87,6 +87,15 @@ originally found: `grep -rl "_fileno\|ftruncate\|digittoint" toolshed-NEW/lib*/`
 against the new release before attempting a build, to catch likely
 trouble spots early rather than debugging a link failure blind.
 
+## A new release can also add whole libraries (2.6.1 -> 2.7.0)
+
+2.7.0 added `libdiskimage` and `libdragondos`, which `libdecb`, `librbf`
+and `libcoco` now call. `build.sh` lists each library directory
+explicitly, so the build failed at link time with undefined `_diskimage_*`
+symbols until both were added to `wasm_builds/toolshed/build.sh` and
+`wasm_builds/tocgen/build.sh`. For the next release, compare the
+`LIBDEPS` line in `build/unix/decb/Makefile` against those two scripts.
+
 ## The monolithic build itself
 
 The WASM build combines DECB, OS-9 (RBF), and CECB support into one

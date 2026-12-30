@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'toolshed version (e.g. 2.6.0)'
+        description: 'Label for the commit message (blank = use the detected source version)'
         required: false
-        default: '2.6.0'
+        default: ''
   push:
     paths:
       - 'emcc_workflow/toolshed-*/**'
@@ -79,12 +79,15 @@ jobs:
 
       - name: Commit WASM output
         if: always()
+        env:
+          LABEL: ${{ github.event.inputs.version }}
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
           git add wasm_builds/toolshed/toolshed.js wasm_builds/toolshed/toolshed.wasm wasm_builds/toolshed/BUILD_REPORT.md wasm_builds/toolshed/VERSION
-          git diff --staged --quiet || git commit -m "build: toolshed ${{ github.event.inputs.version || '2.6.0' }} WASM [ci skip]"
-          git pull --rebase origin main
+          LABEL="${LABEL:-$(ls -d emcc_workflow/toolshed-* | sort -V | tail -1 | xargs basename | sed 's/^toolshed-//')}"
+          git diff --staged --quiet || git commit -m "build: toolshed $LABEL WASM [ci skip]"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
 
       - name: Fail the job if the build actually failed

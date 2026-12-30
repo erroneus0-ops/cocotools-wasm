@@ -16,6 +16,9 @@ LIBDECB_SRCS=$(find "$TOOLSHED/libdecb" -name "*.c" ! -name "libdecbsrec.c" | tr
 LIBRBF_SRCS=$(find "$TOOLSHED/librbf" -name "*.c" | tr '\n' ' ')
 LIBCECB_SRCS=$(find "$TOOLSHED/libcecb" -name "*.c" | tr '\n' ' ')
 LIBCOCO_SRCS=$(find "$TOOLSHED/libcoco" -name "*.c" | tr '\n' ' ')
+# New in toolshed 2.7.0: libdecb, librbf and libcoco all depend on these two
+LIBDISKIMAGE_SRCS=$(find "$TOOLSHED/libdiskimage" -name "*.c" | tr '\n' ' ')
+LIBDRAGONDOS_SRCS=$(find "$TOOLSHED/libdragondos" -name "*.c" | tr '\n' ' ')
 LIBMISC_SRCS=$(find "$TOOLSHED/libmisc" -name "*.c" ! -name "os9diskfuncs.c" | tr '\n' ' ')
 LIBSYS_SRCS=$(find "$TOOLSHED/libsys" -name "*.c" | tr '\n' ' ')
 LIBTOOLSHED_SRCS=$(find "$TOOLSHED/libtoolshed" -name "*.c" | tr '\n' ' ')
@@ -38,6 +41,8 @@ emcc \
     $LIBRBF_SRCS \
     $LIBCECB_SRCS \
     $LIBCOCO_SRCS \
+    $LIBDISKIMAGE_SRCS \
+    $LIBDRAGONDOS_SRCS \
     $LIBNATIVE_SRCS \
     $LIBMISC_SRCS \
     $LIBSYS_SRCS \
