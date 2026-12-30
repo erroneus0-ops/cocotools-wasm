@@ -33,11 +33,16 @@ LIBNATIVE_SRCS="
     $TOOLSHED/libnative/libnativemakdir.c
 "
 
+# libnativegs.c / libnativess.c, made portable (see patch_libnative.sh)
+NATIVE_PATCHED=$(mktemp -d)
+bash ../../emcc_workflow/patch_libnative.sh "$TOOLSHED" "$NATIVE_PATCHED"
+
 # STACK_SIZE: tocgen_main.c keeps a ~264 KB array on the stack; Emscripten's
 # 64 KB default crashes it with "memory access out of bounds" on any input.
 emcc \
     tocgen_wrapper.c \
-    ../toolshed/native_stubs.c \
+    "$NATIVE_PATCHED/libnativegs.c" \
+    "$NATIVE_PATCHED/libnativess.c" \
     "$TOOLSHED/tocgen/tocgen_main.c" \
     $LIBDECB_SRCS \
     $LIBRBF_SRCS \
