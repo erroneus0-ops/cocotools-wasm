@@ -1,8 +1,8 @@
 # lwasm WASM Build Report
 
-**Built:** 2026-09-08 12:06 UTC
-**lwtools:** emcc_workflow/lwtools-4.25
-**WASM size:** 171192 bytes
+**Built:** 2026-12-30 00:13 UTC
+**lwtools:** emcc_workflow/lwtools-4.26.tar.gz
+**WASM size:** 172835 bytes
 
 ## Smoke Test Output
 ```
