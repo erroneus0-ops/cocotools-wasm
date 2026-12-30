@@ -33,6 +33,8 @@ LIBNATIVE_SRCS="
     $TOOLSHED/libnative/libnativemakdir.c
 "
 
+# STACK_SIZE: tocgen_main.c keeps a ~264 KB array on the stack; Emscripten's
+# 64 KB default crashes it with "memory access out of bounds" on any input.
 emcc \
     tocgen_wrapper.c \
     ../toolshed/native_stubs.c \
@@ -56,6 +58,7 @@ emcc \
     -s MODULARIZE=1 \
     -s EXPORT_NAME='TocgenModule' \
     -s ALLOW_MEMORY_GROWTH=1 \
+    -s STACK_SIZE=1MB \
     -s FORCE_FILESYSTEM=1 \
     -s EXIT_RUNTIME=0 \
     -s INVOKE_RUN=0 \
