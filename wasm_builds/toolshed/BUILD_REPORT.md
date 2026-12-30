@@ -1,34 +1,35 @@
 # toolshed WASM Build Report
 
-**Built:** 2026-12-30 00:19 UTC
+**Built:** 2026-12-30 00:26 UTC
 **Toolshed:** emcc_workflow/toolshed-2.7.0
-**WASM size:** 107343 bytes
+**WASM size:** 132018 bytes
 
-## Build FAILED -- full output below
+## Smoke Test Output
 ```
-Building toolshed WASM (monolithic)...
-  toolshed: /home/runner/work/cocotools-wasm/cocotools-wasm/emcc_workflow/toolshed-2.7.0
-  version:  2.7.0
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_identify
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_create
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_identify
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_open
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o: undefined symbol: _diskimage_close
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_read_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_write_sector
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_open
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_query_geometry
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_close
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_close
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_close
-wasm-ld: error: /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o: undefined symbol: _diskimage_read_sector
-wasm-ld: error: too many errors emitted, stopping now (use -error-limit=0 to see all errors)
-emcc: error: '/home/runner/work/_temp/6c4b632b-6a18-44c9-bd52-e3cbadae4877/emsdk-main/upstream/bin/wasm-ld -o toolshed.wasm /tmp/tmpc7grdm0xlibemscripten_js_symbols.so -Bstatic --strip-debug --export=ts_version --export=ts_dskini --export=ts_copy --export=ts_read --export=ts_dir --export=ts_kill --export=ts_free --export=ts_rename --export=ts_fstat --export=ts_os9_dir --export=ts_os9_copy --export=ts_os9_del --export=ts_os9_free --export=ts_os9_id --export=ts_cecb_run --export=ts_cecb_dir --export=ts_cecb_bulkerase --export=__rodata_start --export=__rodata_end --export=_emscripten_stack_alloc --export=setThrew --export=__wasm_call_ctors --export=emscripten_stack_get_current --export=_emscripten_stack_restore --export-if-defined=__start_em_asm --export-if-defined=__stop_em_asm --export-if-defined=__start_em_lib_deps --export-if-defined=__stop_em_lib_deps --export-if-defined=__start_em_js --export-if-defined=__stop_em_js --export-if-defined=__start_em_embind --export-if-defined=__stop_em_embind --export-table -z stack-size=65536 --max-memory=2147483648 --initial-heap=16777216 --no-entry --no-stack-first --table-base=1 --global-base=1024 /tmp/emscripten_temp_j2vgxpbw/toolshed_wrapper.o /tmp/emscripten_temp_j2vgxpbw/native_stubs.o /tmp/emscripten_temp_j2vgxpbw/emscripten_libc_shims.o /tmp/emscripten_temp_j2vgxpbw/libdecbss.o /tmp/emscripten_temp_j2vgxpbw/libdecbwrite.o /tmp/emscripten_temp_j2vgxpbw/libdecbdskini.o /tmp/emscripten_temp_j2vgxpbw/libdecbkill.o /tmp/emscripten_temp_j2vgxpbw/libdecbdisk.o /tmp/emscripten_temp_j2vgxpbw/libdecbopen.o /tmp/emscripten_temp_j2vgxpbw/libdecbtokenize.o /tmp/emscripten_temp_j2vgxpbw/libdecbsrec.o /tmp/emscripten_temp_j2vgxpbw/libdecbgs.o /tmp/emscripten_temp_j2vgxpbw/libdecbread.o /tmp/emscripten_temp_j2vgxpbw/libdecbbinconcat.o /tmp/emscripten_temp_j2vgxpbw/libdecbrename.o /tmp/emscripten_temp_j2vgxpbw/libdecbseek.o /tmp/emscripten_temp_j2vgxpbw/librbfdisk.o /tmp/emscripten_temp_j2vgxpbw/librbfss.o /tmp/emscripten_temp_j2vgxpbw/librbfreadln.o /tmp/emscripten_temp_j2vgxpbw/librbfmakdir.o /tmp/emscripten_temp_j2vgxpbw/librbfread.o /tmp/emscripten_temp_j2vgxpbw/librbfopen.o /tmp/emscripten_temp_j2vgxpbw/librbfbitmap.o /tmp/emscripten_temp_j2vgxpbw/librbfformat.o /tmp/emscripten_temp_j2vgxpbw/librbfgs.o /tmp/emscripten_temp_j2vgxpbw/librbfrename.o /tmp/emscripten_temp_j2vgxpbw/librbfwrite.o /tmp/emscripten_temp_j2vgxpbw/librbfseek.o /tmp/emscripten_temp_j2vgxpbw/librbfdelete.o /tmp/emscripten_temp_j2vgxpbw/libcecbbulkerase.o /tmp/emscripten_temp_j2vgxpbw/libcecbopen.o /tmp/emscripten_temp_j2vgxpbw/libcecbwav.o /tmp/emscripten_temp_j2vgxpbw/libcecbread.o /tmp/emscripten_temp_j2vgxpbw/libcecbwrite.o /tmp/emscripten_temp_j2vgxpbw/libcecbgs.o /tmp/emscripten_temp_j2vgxpbw/libcecbtokenize.o /tmp/emscripten_temp_j2vgxpbw/libcecbcas.o /tmp/emscripten_temp_j2vgxpbw/libcecbseek.o /tmp/emscripten_temp_j2vgxpbw/libcocorename.o /tmp/emscripten_temp_j2vgxpbw/libcocowrite.o /tmp/emscripten_temp_j2vgxpbw/libcocoseek.o /tmp/emscripten_temp_j2vgxpbw/libcocomakdir.o /tmp/emscripten_temp_j2vgxpbw/libcocogs.o /tmp/emscripten_temp_j2vgxpbw/libcocoreadln.o /tmp/emscripten_temp_j2vgxpbw/libcocoss.o /tmp/emscripten_temp_j2vgxpbw/libcocodelete.o /tmp/emscripten_temp_j2vgxpbw/libcocoread.o /tmp/emscripten_temp_j2vgxpbw/libcocoopen.o /tmp/emscripten_temp_j2vgxpbw/libnativeopen.o /tmp/emscripten_temp_j2vgxpbw/libnativewrite.o /tmp/emscripten_temp_j2vgxpbw/libnativeseek.o /tmp/emscripten_temp_j2vgxpbw/libnativeread.o /tmp/emscripten_temp_j2vgxpbw/libnativereadln.o /tmp/emscripten_temp_j2vgxpbw/libnativedelete.o /tmp/emscripten_temp_j2vgxpbw/libnativerename.o /tmp/emscripten_temp_j2vgxpbw/libnativemakdir.o /tmp/emscripten_temp_j2vgxpbw/libmiscendian.o /tmp/emscripten_temp_j2vgxpbw/libmisccococonv.o /tmp/emscripten_temp_j2vgxpbw/libmiscqueue.o /tmp/emscripten_temp_j2vgxpbw/libmiscutil.o /tmp/emscripten_temp_j2vgxpbw/prsnam.o /tmp/emscripten_temp_j2vgxpbw/crc.o /tmp/emscripten_temp_j2vgxpbw/cocodumpcommand.o /tmp/emscripten_temp_j2vgxpbw/cocodump.o /tmp/emscripten_temp_j2vgxpbw/tsdsave.o /tmp/emscripten_temp_j2vgxpbw/toolshed.o /tmp/emscripten_temp_j2vgxpbw/cocoinfo.o /tmp/emscripten_temp_j2vgxpbw/decbdsave.o /tmp/emscripten_temp_j2vgxpbw/decblist.o /tmp/emscripten_temp_j2vgxpbw/decbrename.o /tmp/emscripten_temp_j2vgxpbw/decbdskini.o /tmp/emscripten_temp_j2vgxpbw/decbreveal.o /tmp/emscripten_temp_j2vgxpbw/decbfstat.o /tmp/emscripten_temp_j2vgxpbw/decbhdbconv.o /tmp/emscripten_temp_j2vgxpbw/decbdir.o /tmp/emscripten_temp_j2vgxpbw/decbattr.o /tmp/emscripten_temp_j2vgxpbw/decbkill.o /tmp/emscripten_temp_j2vgxpbw/decbbinbust.o /tmp/emscripten_temp_j2vgxpbw/decbfree.o /tmp/emscripten_temp_j2vgxpbw/os9deldir.o /tmp/emscripten_temp_j2vgxpbw/os9fstat.o /tmp/emscripten_temp_j2vgxpbw/os9padrom.o /tmp/emscripten_temp_j2vgxpbw/os9dsave.o /tmp/emscripten_temp_j2vgxpbw/os9list.o /tmp/emscripten_temp_j2vgxpbw/os9gen.o /tmp/emscripten_temp_j2vgxpbw/os9rdump.o /tmp/emscripten_temp_j2vgxpbw/os9del.o /tmp/emscripten_temp_j2vgxpbw/os9makdir.o /tmp/emscripten_temp_j2vgxpbw/os9copy.o /tmp/emscripten_temp_j2vgxpbw/os9dcheck.o /tmp/emscripten_temp_j2vgxpbw/os9format.o /tmp/emscripten_temp_j2vgxpbw/os9reveal.o /tmp/emscripten_temp_j2vgxpbw/os9modbust.o /tmp/emscripten_temp_j2vgxpbw/os9ident.o /tmp/emscripten_temp_j2vgxpbw/os9rename.o /tmp/emscripten_temp_j2vgxpbw/os9cmp.o /tmp/emscripten_temp_j2vgxpbw/os9id.o /tmp/emscripten_temp_j2vgxpbw/os9free.o /tmp/emscripten_temp_j2vgxpbw/os9attr.o /tmp/emscripten_temp_j2vgxpbw/os9dir.o /tmp/emscripten_temp_j2vgxpbw/cecbleader.o /tmp/emscripten_temp_j2vgxpbw/cecbcopy.o /tmp/emscripten_temp_j2vgxpbw/cecbbulkerase.o /tmp/emscripten_temp_j2vgxpbw/cecbfstat.o /tmp/emscripten_temp_j2vgxpbw/cecbdir.o /tmp/emscripten_temp_j2vgxpbw/cecbdumpblock.o -L/home/runner/work/_temp/6c4b632b-6a18-44c9-bd52-e3cbadae4877/emsdk-main/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten -L/home/runner/work/_temp/6c4b632b-6a18-44c9-bd52-e3cbadae4877/emsdk-main/upstream/emscripten/src/lib -lGL-getprocaddr -lal -lhtml5 -lstubs -lnoexit -lc -ldlmalloc -lemcc -lclang_rt.builtins -lsockets -mllvm -combiner-global-alias-analysis=false -mllvm -enable-emscripten-sjlj -mllvm -disable-lsr' failed (returned 1)
+1. dskini...
+   rc: 0 OK
+   size: 161280 OK
+2. Writing test binary...
+   written: 13 bytes OK
+3. copy...
+   rc: 0 OK
+4. dir...
+   rc: 0 OK
+   directory:
+    name,ext,type,ascii,first_granule,last_sector_bytes
+    HELLO,BIN,2,0,34,13
+   DECB PASS -- dskini + copy + dir all working
+5. cecb bulkerase...
+Skipping /test.cas, not WAV file.
+   rc: 0 OK
+6. cecb copy (ts_cecb_run)...
+   rc: 0 OK
+7. cecb dir...
+   rc: 0 OK
+   directory:
+    Directory of: /test.cas
+      HELLO    2 ($02) B ($00)
+   CECB PASS -- bulkerase + copy (ts_cecb_run) + dir all working
+
+PASS -- toolshed WASM DECB and CECB paths both working
 ```
